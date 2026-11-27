@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>simple calculator</title>
+</head>
+<body>
+<h2>calculator</h2>
+<input type="text" id="display" readonly>
+<br><br>
+<button onclick="cleardisplay()">C</button>
+<button onclick="deletelast()">D</button>
+<button onclick="add('/')">/</button>
+<button onclick="add('*')">*</button>
+<br><br>
+<button onclick="add('0')">0</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<br><br>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('7')">7</button>
+<br><br>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="calculate()">charan</button>
+<button onclick="add('+')">+</button>
+<br><br>
+<button onclick="add('-')">-</button>
+<script>
+function add(x){
+document.getElementById("display").value+=x;
+}
+function cleardisplay(){
+document.getElementById("display").value="";
+}
+function deletelast(){
+var d=document.getElementById("display");
+d.value=d.value.slice(0,-1)
+}
+function calculate(){
+var d=document.getElementById("display");
+try{
+d.value=eval(d.value);
+}
+catch{
+d.value="error"
+}
+}
+</script>
+</body>
+</html>
+
+
